@@ -1,0 +1,12 @@
+{
+  "name": "findit-ai-campus-lost-found",
+  "version": "1.0.0",
+  "description": "FindIt AI – Campus Lost & Found static website configured for Google Cloud Run",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
