@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindIt AI – Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="FindIt AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+            <path d="M11 8v6"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>FindIt AI</strong>
+          <small>Campus Lost &amp; Found</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#report-lost" class="nav-link">Report Lost</a>
+        <a href="#report-found" class="nav-link">Report Found</a>
+        <a href="#browse-items" class="nav-link">Browse Items</a>
+        <a href="#smart-matching" class="nav-link">Smart Matching</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- 1. Home / Welcome & Dashboard Section -->
+    <section id="home" class="section hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="badge badge-blue">Campus Recovery Dashboard</span>
+            <h1>FindIt AI – Campus Lost &amp; Found</h1>
+            <p class="hero-subtitle">
+              Lost your student ID card, wallet, mobile phone, textbook, or backpack on campus?
+              Report missing belongings, post found items, and let our local smart matching engine
+              connect lost reports with found items instantly.
+            </p>
+
+            <!-- Home Search Bar -->
+            <form class="hero-search" id="homeSearchForm" role="search">
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="M21 21l-4.35-4.35"></path>
+                </svg>
+                <input
+                  type="text"
+                  id="homeSearchInput"
+                  placeholder="Search by item name, colour, category, or campus location..."
+                  aria-label="Search lost and found items"
+                />
+                <button type="button" id="clearHomeSearchBtn" class="clear-search-btn hidden" aria-label="Clear search">&times;</button>
+              </div>
+              <button type="submit" class="btn btn-primary">Search Items</button>
+            </form>
+
+            <div class="hero-actions">
+              <a href="#report-lost" class="btn btn-primary">Report Lost Item</a>
+              <a href="#report-found" class="btn btn-outline">Report Found Item</a>
+              <a href="#smart-matching" class="btn btn-soft">View Smart Matches</a>
+            </div>
+          </div>
+
+          <!-- Dashboard Stats Grid -->
+          <div class="stats-grid" aria-label="Campus item statistics">
+            <div class="stat-card">
+              <span class="stat-label">Total Reports</span>
+              <strong class="stat-value" id="statTotal">0</strong>
+              <span class="stat-note">Active campus listings</span>
+            </div>
+            <div class="stat-card stat-lost">
+              <span class="stat-label">Lost Items</span>
+              <strong class="stat-value" id="statLost">0</strong>
+              <span class="stat-note">Reported by students</span>
+            </div>
+            <div class="stat-card stat-found">
+              <span class="stat-label">Found Items</span>
+              <strong class="stat-value" id="statFound">0</strong>
+              <span class="stat-note">Ready for pickup</span>
+            </div>
+            <div class="stat-card stat-match">
+              <span class="stat-label">Smart Matches</span>
+              <strong class="stat-value" id="statMatches">0</strong>
+              <span class="stat-note">Possible item pairs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 & 3. Report Lost Item & Report Found Item Forms -->
+    <section class="section forms-section">
+      <div class="container">
+        <div class="forms-grid">
+          <!-- 2. Report Lost Item -->
+          <article id="report-lost" class="panel form-panel">
+            <div class="panel-header">
+              <div>
+                <span class="badge badge-red">Lost Report</span>
+                <h2>Report Lost Item</h2>
+                <p>Share details of what you misplaced so campus finders can match and return it.</p>
+              </div>
+            </div>
+
+            <form id="lostItemForm" class="item-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="lostName">Item Name *</label>
+                  <input type="text" id="lostName" name="name" placeholder="e.g., Blue Samsonite Backpack" required />
+                </div>
+                <div class="form-group">
+                  <label for="lostCategory">Category *</label>
+                  <select id="lostCategory" name="category" required>
+                    <option value="">Select category</option>
+                    <option value="ID Card">ID Card</option>
+                    <option value="Wallet">Wallet</option>
+                    <option value="Mobile Phone">Mobile Phone</option>
+                    <option value="Book">Book</option>
+                    <option value="Bag">Bag</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="lostColor">Primary Colour *</label>
+                  <input type="text" id="lostColor" name="color" placeholder="e.g., Blue, Black, Brown" required />
+                </div>
+                <div class="form-group">
+                  <label for="lostDate">Date Lost *</label>
+                  <input type="date" id="lostDate" name="date" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="lostLocation">Last Seen Location *</label>
+                  <input type="text" id="lostLocation" name="location" placeholder="e.g., Central Library 2nd Floor" required />
+                </div>
+                <div class="form-group">
+                  <label for="lostContact">Your Campus Email / Phone</label>
+                  <input type="text" id="lostContact" name="contact" placeholder="e.g., student@campus.edu" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="lostDescription">Description *</label>
+                <textarea
+                  id="lostDescription"
+                  name="description"
+                  rows="3"
+                  placeholder="Describe unique marks, brand, stickers, contents, or cover details..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="lostImage">Upload Item Photo (Optional)</label>
+                <div class="file-upload-box">
+                  <input type="file" id="lostImage" name="image" accept="image/*" />
+                  <div class="image-preview hidden" id="lostImagePreviewWrap">
+                    <img id="lostImagePreview" alt="Lost item preview" />
+                    <button type="button" class="btn btn-sm btn-outline remove-img-btn" data-target="lost">Remove Photo</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Submit Lost Item</button>
+                <button type="reset" class="btn btn-outline">Clear Form</button>
+              </div>
+            </form>
+          </article>
+
+          <!-- 3. Report Found Item -->
+          <article id="report-found" class="panel form-panel">
+            <div class="panel-header">
+              <div>
+                <span class="badge badge-green">Found Report</span>
+                <h2>Report Found Item</h2>
+                <p>Found someone's belonging? Upload a photo and location to help return it fast.</p>
+              </div>
+            </div>
+
+            <form id="foundItemForm" class="item-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="foundName">Item Name *</label>
+                  <input type="text" id="foundName" name="name" placeholder="e.g., Navy Blue Backpack" required />
+                </div>
+                <div class="form-group">
+                  <label for="foundCategory">Category *</label>
+                  <select id="foundCategory" name="category" required>
+                    <option value="">Select category</option>
+                    <option value="ID Card">ID Card</option>
+                    <option value="Wallet">Wallet</option>
+                    <option value="Mobile Phone">Mobile Phone</option>
+                    <option value="Book">Book</option>
+                    <option value="Bag">Bag</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="foundColor">Primary Colour *</label>
+                  <input type="text" id="foundColor" name="color" placeholder="e.g., Navy Blue, Silver, Red" required />
+                </div>
+                <div class="form-group">
+                  <label for="foundDate">Date Found *</label>
+                  <input type="date" id="foundDate" name="date" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="foundLocation">Found Location / Drop-off *</label>
+                  <input type="text" id="foundLocation" name="location" placeholder="e.g., Main Cafeteria Desk" required />
+                </div>
+                <div class="form-group">
+                  <label for="foundContact">Finder Contact / Desk</label>
+                  <input type="text" id="foundContact" name="contact" placeholder="e.g., Security Desk B or email" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="foundDescription">Description *</label>
+                <textarea
+                  id="foundDescription"
+                  name="description"
+                  rows="3"
+                  placeholder="Describe condition, visible labels, brand, or where it is stored..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="foundImage">Upload Found Photo (Optional)</label>
+                <div class="file-upload-box">
+                  <input type="file" id="foundImage" name="image" accept="image/*" />
+                  <div class="image-preview hidden" id="foundImagePreviewWrap">
+                    <img id="foundImagePreview" alt="Found item preview" />
+                    <button type="button" class="btn btn-sm btn-outline remove-img-btn" data-target="found">Remove Photo</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Submit Found Item</button>
+                <button type="reset" class="btn btn-outline">Clear Form</button>
+              </div>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Browse Items Section -->
+    <section id="browse-items" class="section">
+      <div class="container">
+        <div class="panel">
+          <div class="section-header-bar">
+            <div>
+              <span class="badge badge-blue">Campus Directory</span>
+              <h2>Browse Lost &amp; Found Items</h2>
+              <p>Filter reported belongings by status, category, or keywords.</p>
+            </div>
+            <div class="browse-header-actions">
+              <button type="button" id="resetSampleBtn" class="btn btn-outline btn-sm">Restore Sample Data</button>
+            </div>
+          </div>
+
+          <!-- Filter & Search Toolbar -->
+          <div class="filter-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter items by type">
+              <button type="button" class="filter-tab active" data-type="all">All Items</button>
+              <button type="button" class="filter-tab" data-type="lost">Lost</button>
+              <button type="button" class="filter-tab" data-type="found">Found</button>
+            </div>
+
+            <div class="filter-controls">
+              <select id="browseCategoryFilter" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="ID Card">ID Card</option>
+                <option value="Wallet">Wallet</option>
+                <option value="Mobile Phone">Mobile Phone</option>
+                <option value="Book">Book</option>
+                <option value="Bag">Bag</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Keys">Keys</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <input
+                type="text"
+                id="browseSearchInput"
+                placeholder="Filter visible cards..."
+                aria-label="Filter visible items"
+              />
+            </div>
+          </div>
+
+          <p class="results-summary" id="browseSummary">Showing 0 items</p>
+
+          <!-- Item Cards Grid -->
+          <div class="items-grid" id="itemsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Smart Matching Section -->
+    <section id="smart-matching" class="section">
+      <div class="container">
+        <div class="panel matching-panel">
+          <div class="section-header-bar">
+            <div>
+              <span class="badge badge-blue">Rule-Based Smart Engine</span>
+              <h2>Smart Matching</h2>
+              <p>
+                Automatically compares lost and found items by name, category, colour, and description
+                keywords to highlight likely matches.
+              </p>
+            </div>
+            <div class="matching-controls">
+              <label for="minScoreFilter" class="inline-label">Minimum Match:</label>
+              <select id="minScoreFilter">
+                <option value="30">30%+ (All Possible)</option>
+                <option value="50" selected>50%+ (Recommended)</option>
+                <option value="70">70%+ (High Confidence)</option>
+              </select>
+              <button type="button" id="runMatchingBtn" class="btn btn-primary btn-sm">Run Smart Match</button>
+            </div>
+          </div>
+
+          <div id="matchFilterBanner" class="match-filter-banner hidden">
+            <span id="matchFilterText"></span>
+            <button type="button" id="clearMatchFocusBtn" class="btn btn-sm btn-outline">Show All Matches</button>
+          </div>
+
+          <div class="matches-list" id="matchesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="panel contact-panel">
+          <div class="section-header-bar">
+            <div>
+              <span class="badge badge-blue">Campus Help Desk</span>
+              <h2>Contact Lost &amp; Found Office</h2>
+              <p>Need help verifying ownership or picking up a recovered item? Reach out to our campus team.</p>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-cards">
+              <div class="contact-info-card">
+                <h3>Central Lost &amp; Found Desk</h3>
+                <p>Student Union Building, Ground Floor, Room 104</p>
+                <p><strong>Hours:</strong> Mon – Sat, 8:30 AM – 6:30 PM</p>
+              </div>
+              <div class="contact-info-card">
+                <h3>Email &amp; Phone Support</h3>
+                <p><strong>Email:</strong> <a href="mailto:lostandfound@campus.edu">lostandfound@campus.edu</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+15550192834">+1 (555) 019-2834</a></p>
+              </div>
+              <div class="contact-info-card">
+                <h3>Campus Security After-Hours</h3>
+                <p>Gate 1 Security Control Room (24/7 Emergency Drop-Off)</p>
+                <p><strong>Ext:</strong> #4400 (Campus Emergency Desk)</p>
+              </div>
+            </div>
+
+            <form id="contactForm" class="contact-form">
+              <h3>Send a Quick Inquiry</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName">Your Name *</label>
+                  <input type="text" id="contactName" placeholder="e.g., Priya Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Campus Email *</label>
+                  <input type="email" id="contactEmail" placeholder="e.g., priya@campus.edu" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Message *</label>
+                <textarea id="contactMessage" rows="3" placeholder="Ask about a found item pickup or verification..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>FindIt AI – Campus Lost &amp; Found</strong> &middot; Helping students reconnect with lost belongings.</p>
+      <p class="footer-note">All submitted reports are saved locally in your browser via <code>localStorage</code>.</p>
+    </div>
+  </footer>
+
+  <!-- Item Detail Modal -->
+  <div id="itemModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
